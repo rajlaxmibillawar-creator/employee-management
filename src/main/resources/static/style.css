@@ -151,6 +151,11 @@ th {
     }
 }
 
+
+#add-employee {
+    display: none;
+}
+
 /* Add Employee Form */
 
 #add-employee {
@@ -205,3 +210,4 @@ th {
         width: 100%;
     }
 }
+

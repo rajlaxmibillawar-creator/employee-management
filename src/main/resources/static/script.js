@@ -38,8 +38,20 @@ function searchEmployee() {
     displayEmployees(filtered);
 }
 
+// function addEmployee() {
+//     alert("Add Employee Form will be developed next!");
+// }
+
 function addEmployee() {
-    alert("Add Employee Form will be developed next!");
+
+    const form = document.getElementById("add-employee");
+
+    form.style.display = "block";
+
+    form.scrollIntoView({
+        behavior: "smooth"
+    });
 }
+
 
 displayEmployees(employees);
