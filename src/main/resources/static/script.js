@@ -55,3 +55,32 @@ function addEmployee() {
 
 
 displayEmployees(employees);
+
+//let employees = [];
+let nextId = 1;
+
+const employeeForm = document.getElementById("employeeForm");
+
+employeeForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const employee = {
+        id: nextId++,
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        department: document.getElementById("department").value.trim(),
+        salary: Number(document.getElementById("salary").value)
+    };
+
+    employees.push(employee);
+
+    displayEmployees(employees);
+
+    employeeForm.reset();
+
+    document.getElementById("add-employee").style.display = "none";
+
+    alert("Employee Added Successfully!");
+
+});
