@@ -150,3 +150,58 @@ th {
         overflow-x: auto;
     }
 }
+
+/* Add Employee Form */
+
+#add-employee {
+    margin-bottom: 30px;
+}
+
+#add-employee h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+#employeeForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+#employeeForm input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 0;
+}
+
+#employeeForm input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 4px #2563eb50;
+}
+
+#employeeForm button {
+    width: 150px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#employeeForm button:hover {
+    background: #1d4ed8;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    #employeeForm {
+        grid-template-columns: 1fr;
+    }
+
+    #employeeForm button {
+        width: 100%;
+    }
+}
