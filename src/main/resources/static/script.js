@@ -1,4 +1,9 @@
-let employees = [];
+//let employees = [];
+let employees = JSON.parse(localStorage.getItem("employees")) || [];
+
+let nextId = employees.length > 0
+    ? Math.max(...employees.map(employee => employee.id)) + 1
+    : 1;
 
 function displayEmployees(data) {
 
@@ -14,7 +19,8 @@ function displayEmployees(data) {
                 <td>${employee.name}</td>
                 <td>${employee.email}</td>
                 <td>${employee.department}</td>
-                <td>₹${employee.salary}</td>
+                <td>${employee.status || "Active"}</td>
+                 <td>₹${employee.salary}</td>
 
                 <td>
                     <button onclick="editEmployee(${employee.id})">
@@ -81,7 +87,7 @@ function addEmployee() {
 displayEmployees(employees);
 
 //let employees = [];
-let nextId = 1;
+//let nextId = 1;
 
 const employeeForm = document.getElementById("employeeForm");
 
@@ -137,10 +143,14 @@ employeeForm.addEventListener("submit", function(event) {
         name: name,
         email: email,
         department: department,
-        salary: salary
+        salary: salary,
+        status: "Active"
+
     };
 
     employees.push(employee);
+    saveEmployees();
+
 
     displayEmployees(employees);
 
@@ -151,6 +161,19 @@ employeeForm.addEventListener("submit", function(event) {
     alert("Employee Added Successfully!");
 
 });
+
+
+
+function saveEmployees() {
+    localStorage.setItem("employees", JSON.stringify(employees));
+}
+
+
+
+
+
+
+
 
 function editEmployee(id) {
 
@@ -180,8 +203,10 @@ function editEmployee(id) {
     employee.email = email.trim();
     employee.department = department.trim();
     employee.salary = Number(salary);
+    saveEmployees();
 
     displayEmployees(employees);
+
 
     alert("Employee Updated Successfully!");
 }
@@ -197,6 +222,9 @@ function deleteEmployee(id) {
         employees = employees.filter(
             employee => employee.id !== id
         );
+
+        saveEmployees();
+
 
         displayEmployees(employees);
 
