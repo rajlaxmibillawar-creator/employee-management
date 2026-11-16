@@ -40,6 +40,8 @@ function displayEmployees(data) {
     document.getElementById("totalEmployees").innerText =
         employees.length;
 }
+updateDashboard();
+
 
 
 function searchEmployee() {
@@ -230,4 +232,28 @@ function deleteEmployee(id) {
 
         alert("Employee Deleted Successfully!");
     }
+}
+
+
+function updateDashboard() {
+
+    // Total Employees
+    document.getElementById("totalEmployees").innerText =
+        employees.length;
+
+    // Active Employees
+    const activeCount = employees.filter(
+        emp => emp.status === "Active"
+    ).length;
+
+    document.getElementById("activeEmployees").innerText =
+        activeCount;
+
+    // Total Departments
+    const departments = [...new Set(
+        employees.map(emp => emp.department)
+    )];
+
+    document.getElementById("totalDepartments").innerText =
+        departments.length;
 }
