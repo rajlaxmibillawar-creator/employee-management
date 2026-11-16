@@ -85,16 +85,59 @@ let nextId = 1;
 
 const employeeForm = document.getElementById("employeeForm");
 
+// employeeForm.addEventListener("submit", function(event) {
+//
+//     event.preventDefault();
+//
+//     const employee = {
+//         id: nextId++,
+//         name: document.getElementById("name").value.trim(),
+//         email: document.getElementById("email").value.trim(),
+//         department: document.getElementById("department").value.trim(),
+//         salary: Number(document.getElementById("salary").value)
+//     };
+//
+//     employees.push(employee);
+//
+//     displayEmployees(employees);
+//
+//     employeeForm.reset();
+//
+//     document.getElementById("add-employee").style.display = "none";
+//
+//     alert("Employee Added Successfully!");
+//
+// });
 employeeForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const department = document.getElementById("department").value.trim();
+    const salary = Number(document.getElementById("salary").value);
+
+    if (name.length < 3) {
+        alert("Name must contain at least 3 characters!");
+        return;
+    }
+
+    if (!email.includes("@") || !email.includes(".")) {
+        alert("Please enter a valid email!");
+        return;
+    }
+
+    if (salary <= 0 || !Number.isFinite(salary)) {
+        alert("Salary must be greater than zero!");
+        return;
+    }
+
     const employee = {
         id: nextId++,
-        name: document.getElementById("name").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        department: document.getElementById("department").value.trim(),
-        salary: Number(document.getElementById("salary").value)
+        name: name,
+        email: email,
+        department: department,
+        salary: salary
     };
 
     employees.push(employee);
@@ -108,7 +151,6 @@ employeeForm.addEventListener("submit", function(event) {
     alert("Employee Added Successfully!");
 
 });
-
 
 function editEmployee(id) {
 

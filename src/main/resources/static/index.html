@@ -53,26 +53,21 @@
 
             <form id="employeeForm">
 
-                <input type="text"
-                       id="name"
+                <input type="text" id="name"
                        placeholder="Employee Name"
-                       required>
+                       required minlength="3">
 
-                <input type="email"
-                       id="email"
+                <input type="email" id="email"
                        placeholder="Employee Email"
                        required>
 
-                <input type="text"
-                       id="department"
+                <input type="text" id="department"
                        placeholder="Department"
                        required>
 
-                <input type="number"
-                       id="salary"
+                <input type="number" id="salary"
                        placeholder="Salary"
-                       min="0"
-                       required>
+                       required min="1">
 
                 <button type="submit">Save Employee</button>
 
