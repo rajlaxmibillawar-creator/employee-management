@@ -42,9 +42,22 @@ function searchEmployee() {
         .getElementById("searchInput")
         .value.toLowerCase();
 
-    const filtered = employees.filter(employee =>
-        employee.name.toLowerCase().includes(search)
-    );
+    const department = document
+        .getElementById("departmentFilter")
+        .value;
+
+    const filtered = employees.filter(employee => {
+
+        const matchSearch =
+            employee.name.toLowerCase().includes(search) ||
+            employee.email.toLowerCase().includes(search);
+
+        const matchDepartment =
+            department === "" ||
+            employee.department.toLowerCase() === department.toLowerCase();
+
+        return matchSearch && matchDepartment;
+    });
 
     displayEmployees(filtered);
 }

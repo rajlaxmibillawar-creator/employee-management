@@ -211,3 +211,11 @@ th {
     }
 }
 
+#departmentFilter {
+    padding: 12px;
+    width: 200px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-left: 10px;
+    cursor: pointer;
+}

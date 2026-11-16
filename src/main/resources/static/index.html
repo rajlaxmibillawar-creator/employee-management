@@ -90,6 +90,14 @@
                    placeholder="Search employee..."
                    onkeyup="searchEmployee()">
 
+            <select id="departmentFilter" onchange="searchEmployee()">
+                <option value="">All Departments</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Sales">Sales</option>
+            </select>
+
             <table>
                 <thead>
                 <tr>
