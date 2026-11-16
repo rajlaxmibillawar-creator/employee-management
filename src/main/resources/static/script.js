@@ -15,6 +15,16 @@ function displayEmployees(data) {
                 <td>${employee.email}</td>
                 <td>${employee.department}</td>
                 <td>₹${employee.salary}</td>
+
+                <td>
+                    <button onclick="editEmployee(${employee.id})">
+                        Edit
+                    </button>
+
+                    <button onclick="deleteEmployee(${employee.id})">
+                        Delete
+                    </button>
+                </td>
             </tr>
         `;
 
@@ -24,6 +34,7 @@ function displayEmployees(data) {
     document.getElementById("totalEmployees").innerText =
         employees.length;
 }
+
 
 function searchEmployee() {
 
@@ -84,3 +95,56 @@ employeeForm.addEventListener("submit", function(event) {
     alert("Employee Added Successfully!");
 
 });
+
+
+function editEmployee(id) {
+
+    const employee = employees.find(emp => emp.id === id);
+
+    if (!employee) {
+        return;
+    }
+
+    const name = prompt("Enter Employee Name:", employee.name);
+
+    if (name === null) return;
+
+    const email = prompt("Enter Employee Email:", employee.email);
+
+    if (email === null) return;
+
+    const department = prompt("Enter Department:", employee.department);
+
+    if (department === null) return;
+
+    const salary = prompt("Enter Salary:", employee.salary);
+
+    if (salary === null) return;
+
+    employee.name = name.trim();
+    employee.email = email.trim();
+    employee.department = department.trim();
+    employee.salary = Number(salary);
+
+    displayEmployees(employees);
+
+    alert("Employee Updated Successfully!");
+}
+
+function deleteEmployee(id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this employee?"
+    );
+
+    if (confirmDelete) {
+
+        employees = employees.filter(
+            employee => employee.id !== id
+        );
+
+        displayEmployees(employees);
+
+        alert("Employee Deleted Successfully!");
+    }
+}
