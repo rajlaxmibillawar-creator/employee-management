@@ -617,3 +617,51 @@ function previousPage() {
         searchEmployee();
     }
 }
+
+function exportEmployees() {
+
+    if (employees.length === 0) {
+        alert("No employees available to export!");
+        return;
+    }
+
+    const headers = [
+        "ID",
+        "Name",
+        "Email",
+        "Department",
+        "Status",
+        "Salary"
+    ];
+
+    const rows = employees.map(employee => [
+        employee.id,
+        employee.name,
+        employee.email,
+        employee.department,
+        employee.status || "Active",
+        employee.salary
+    ]);
+
+    const csvContent = [headers, ...rows]
+        .map(row =>
+            row.map(value =>
+                `"${String(value ?? "").replace(/"/g, '""')}"`
+            ).join(",")
+        )
+        .join("\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "employees.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
