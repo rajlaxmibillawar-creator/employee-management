@@ -1,12 +1,16 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Employee Management System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -90,12 +94,6 @@
                     <option value="Inactive">Inactive</option>
                 </select>
 
-                <select id="salarySort" onchange="searchEmployee()">
-                    <option value="">Default Order</option>
-                    <option value="low">Salary: Low to High</option>
-                    <option value="high">Salary: High to Low</option>
-                </select>
-
                 <input
                         type="number"
                         id="salary"
@@ -105,6 +103,10 @@
                 >
 
                 <button type="submit">Save Employee</button>
+
+                <button type="button" id="cancelButton" class="cancel-btn">
+                    Cancel
+                </button>
 
             </form>
 
@@ -130,15 +132,11 @@
                     type="text"
                     id="searchInput"
                     placeholder="Search employee..."
-                    oninput="searchEmployee()"
             >
 
 
             <!-- Department Filter -->
-            <select
-                    id="departmentFilter"
-                    onchange="searchEmployee()"
-            >
+            <select id="departmentFilter">
 
                 <option value="">All Departments</option>
                 <option value="IT">IT</option>
@@ -149,25 +147,38 @@
             </select>
 
 
+            <!-- Salary Sorting -->
+            <select id="salarySort">
+
+                <option value="">Default Order</option>
+                <option value="low">Salary: Low to High</option>
+                <option value="high">Salary: High to Low</option>
+
+            </select>
+
+
             <!-- Employee Table -->
-            <table>
+            <div class="table-container">
 
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Department</th>
-                    <th>Status</th>
-                    <th>Salary</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
+                <table>
 
-                <tbody id="employeeTable">
-                </tbody>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Salary</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
 
-            </table>
+                    <tbody id="employeeTable"></tbody>
+
+                </table>
+
+            </div>
 
         </section>
 

@@ -1,3 +1,8 @@
+
+/* =====================================
+   GLOBAL CSS
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -14,11 +19,17 @@ body {
     min-height: 100vh;
 }
 
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
 .sidebar {
     width: 240px;
     background: #172554;
     color: white;
     padding: 25px 20px;
+    flex-shrink: 0;
 }
 
 .sidebar h2 {
@@ -46,8 +57,14 @@ body {
     background: #2563eb;
 }
 
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
 .main-content {
     flex: 1;
+    min-width: 0;
     padding: 30px;
 }
 
@@ -56,6 +73,7 @@ header {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
+    gap: 15px;
 }
 
 header h1 {
@@ -65,6 +83,11 @@ header h1 {
 header span {
     color: #475569;
 }
+
+
+/* =====================================
+   DASHBOARD CARDS
+===================================== */
 
 .cards {
     display: grid;
@@ -91,17 +114,75 @@ header span {
     margin-top: 15px;
 }
 
+
+/* =====================================
+   EMPLOYEE SECTION
+===================================== */
+
 .employee-section {
     background: white;
     padding: 25px;
     border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+#add-employee {
+    display: none;
+}
+
+#add-employee h2 {
+    color: #172554;
+    margin-bottom: 20px;
 }
 
 .section-header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     margin-bottom: 20px;
 }
+
+
+/* =====================================
+   FORM
+===================================== */
+
+#employeeForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+input,
+select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 4px #2563eb50;
+}
+
+#employeeForm input,
+#employeeForm select {
+    width: 100%;
+}
+
+#employeeForm input {
+    margin-bottom: 0;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
 
 button {
     background: #2563eb;
@@ -110,22 +191,57 @@ button {
     padding: 12px 18px;
     border-radius: 6px;
     cursor: pointer;
+    font-size: 14px;
 }
 
-input {
-    padding: 12px;
+button:hover {
+    background: #1d4ed8;
+}
+
+.cancel-btn {
+    background: #64748b;
+}
+
+.cancel-btn:hover {
+    background: #475569;
+}
+
+
+/* =====================================
+   SEARCH AND FILTERS
+===================================== */
+
+#searchInput {
     width: 300px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
     margin-bottom: 20px;
+}
+
+#departmentFilter,
+#salarySort {
+    width: 200px;
+    margin-left: 10px;
+    cursor: pointer;
+    background: white;
+}
+
+
+/* =====================================
+   EMPLOYEE TABLE
+===================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
+    min-width: 750px;
 }
 
-th, td {
+th,
+td {
     padding: 15px;
     text-align: left;
     border-bottom: 1px solid #e2e8f0;
@@ -136,96 +252,104 @@ th {
     color: #334155;
 }
 
-@media (max-width: 768px) {
+td button {
+    padding: 8px 12px;
+    margin: 3px;
+}
+
+td button:last-child {
+    background: #dc2626;
+}
+
+td button:last-child:hover {
+    background: #b91c1c;
+}
+
+
+/* =====================================
+   EMPTY TABLE MESSAGE
+===================================== */
+
+.empty-message {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
     .sidebar {
-        width: 160px;
+        width: 190px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .sidebar p {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar nav a {
+        margin-bottom: 0;
+        padding: 10px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .cards {
         grid-template-columns: 1fr;
     }
 
-    .main-content {
-        padding: 15px;
-        overflow-x: auto;
-    }
-}
-
-
-#add-employee {
-    display: none;
-}
-
-/* Add Employee Form */
-
-#add-employee {
-    margin-bottom: 30px;
-}
-
-#add-employee h2 {
-    color: #172554;
-    margin-bottom: 20px;
-}
-
-#employeeForm {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-#employeeForm input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 14px;
-    outline: none;
-    margin-bottom: 0;
-}
-
-#employeeForm input:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 4px #2563eb50;
-}
-
-#employeeForm button {
-    width: 150px;
-    padding: 13px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-#employeeForm button:hover {
-    background: #1d4ed8;
-}
-
-/* Mobile Responsive */
-
-@media (max-width: 600px) {
     #employeeForm {
         grid-template-columns: 1fr;
     }
 
-    #employeeForm button {
-        width: 100%;
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
     }
-}
 
-#departmentFilter {
-    padding: 12px;
-    width: 200px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    margin-left: 10px;
-    cursor: pointer;
-}
+    #searchInput,
+    #departmentFilter,
+    #salarySort {
+        width: 100%;
+        margin: 0 0 12px;
+    }
 
-#employeeForm select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 14px;
-    background: white;
-    cursor: pointer;
+    .employee-section {
+        padding: 15px;
+    }
+
 }
