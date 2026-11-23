@@ -1,9 +1,20 @@
-//let employees = [];
+
+// =====================================
+// EMPLOYEE MANAGEMENT SYSTEM
+// =====================================
+
+// Get employees from LocalStorage
 let employees = JSON.parse(localStorage.getItem("employees")) || [];
 
+// Generate next employee ID
 let nextId = employees.length > 0
-    ? Math.max(...employees.map(employee => employee.id)) + 1
+    ? Math.max(...employees.map(employee => Number(employee.id))) + 1
     : 1;
+
+
+// =====================================
+// DISPLAY EMPLOYEES
+// =====================================
 
 function displayEmployees(data) {
 
@@ -13,15 +24,14 @@ function displayEmployees(data) {
 
     data.forEach(employee => {
 
-        let row = `
+        const row = `
             <tr>
                 <td>${employee.id}</td>
                 <td>${employee.name}</td>
                 <td>${employee.email}</td>
                 <td>${employee.department}</td>
                 <td>${employee.status || "Active"}</td>
-
-                 <td>₹${employee.salary}</td>
+                <td>₹${employee.salary}</td>
 
                 <td>
                     <button onclick="editEmployee(${employee.id})">
@@ -38,26 +48,62 @@ function displayEmployees(data) {
         table.innerHTML += row;
     });
 
-    // document.getElementById("totalEmployees").innerText =
-    //     employees.length;
+    updateDashboard();
+}
+
+
+// =====================================
+// SAVE EMPLOYEES
+// =====================================
+
+function saveEmployees() {
+
+    localStorage.setItem(
+        "employees",
+        JSON.stringify(employees)
+    );
+
+}
+
+
+// =====================================
+// UPDATE DASHBOARD
+// =====================================
+
+function updateDashboard() {
+
+    // Total Employees
+    document.getElementById("totalEmployees").textContent =
+        employees.length;
+
+    // Active Employees
     const activeCount = employees.filter(
-        employee => employee.status === "Active"
+        employee => (employee.status || "Active") === "Active"
     ).length;
 
-    document.getElementById("activeEmployees").textContent = activeCount;
+    document.getElementById("activeEmployees").textContent =
+        activeCount;
+
+    // Total Departments
+    const departments = new Set(
+        employees.map(employee => employee.department)
+    );
+
+    document.getElementById("totalDepartments").textContent =
+        departments.size;
 }
-updateDashboard();
 
 
+// =====================================
+// SEARCH EMPLOYEE
+// =====================================
 
 function searchEmployee() {
 
-    const search = document
-        .getElementById("searchInput")
+    const search = document.getElementById("searchInput")
         .value.toLowerCase();
 
-    const department = document
-        .getElementById("departmentFilter")
+    const department = document.getElementById("departmentFilter")
         .value;
 
     const filtered = employees.filter(employee => {
@@ -76,9 +122,10 @@ function searchEmployee() {
     displayEmployees(filtered);
 }
 
-// function addEmployee() {
-//     alert("Add Employee Form will be developed next!");
-// }
+
+// =====================================
+// ADD EMPLOYEE FORM
+// =====================================
 
 function addEmployee() {
 
@@ -92,77 +139,94 @@ function addEmployee() {
 }
 
 
-displayEmployees(employees);
-
-//let employees = [];
-//let nextId = 1;
+// =====================================
+// ADD EMPLOYEE
+// =====================================
 
 const employeeForm = document.getElementById("employeeForm");
 
-// employeeForm.addEventListener("submit", function(event) {
-//
-//     event.preventDefault();
-//
-//     const employee = {
-//         id: nextId++,
-//         name: document.getElementById("name").value.trim(),
-//         email: document.getElementById("email").value.trim(),
-//         department: document.getElementById("department").value.trim(),
-//         salary: Number(document.getElementById("salary").value)
-//     };
-//
-//     employees.push(employee);
-//
-//     displayEmployees(employees);
-//
-//     employeeForm.reset();
-//
-//     document.getElementById("add-employee").style.display = "none";
-//
-//     alert("Employee Added Successfully!");
-//
-// });
 employeeForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
+
     const email = document.getElementById("email").value.trim();
+
     const department = document.getElementById("department").value.trim();
+
     const salary = Number(document.getElementById("salary").value);
 
+    const status = document.getElementById("status").value;
+
+
+    // Name Validation
     if (name.length < 3) {
+
         alert("Name must contain at least 3 characters!");
+
         return;
     }
 
-    if (!email.includes("@") || !email.includes(".")) {
+
+    // Email Validation
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
         alert("Please enter a valid email!");
+
         return;
     }
 
-    if (salary <= 0 || !Number.isFinite(salary)) {
+
+    // Salary Validation
+    if (!Number.isFinite(salary) || salary <= 0) {
+
         alert("Salary must be greater than zero!");
+
         return;
     }
 
 
-        const employee = {
-            id: nextId++,
-            name: name,
-            email: email,
-            department: department,
-            salary: salary,
-            status: document.getElementById("status").value
+    // Check Duplicate Email
+    const emailExists = employees.some(
+        employee => employee.email.toLowerCase() === email.toLowerCase()
+    );
+
+    if (emailExists) {
+
+        alert("This email already exists!");
+
+        return;
+    }
+
+
+    // Create Employee Object
+    const employee = {
+
+        id: nextId++,
+
+        name: name,
+
+        email: email,
+
+        department: department,
+
+        salary: salary,
+
+        status: status
 
     };
 
-    employees.push(employee);
-    saveEmployees();
 
+    // Add Employee
+    employees.push(employee);
+
+    saveEmployees();
 
     displayEmployees(employees);
 
+
+    // Reset Form
     employeeForm.reset();
 
     document.getElementById("add-employee").style.display = "none";
@@ -172,53 +236,120 @@ employeeForm.addEventListener("submit", function(event) {
 });
 
 
-
-function saveEmployees() {
-    localStorage.setItem("employees", JSON.stringify(employees));
-}
-
-
-
-
-
-
-
+// =====================================
+// EDIT EMPLOYEE
+// =====================================
 
 function editEmployee(id) {
 
-    const employee = employees.find(emp => emp.id === id);
+    const employee = employees.find(
+        emp => Number(emp.id) === Number(id)
+    );
 
     if (!employee) {
+
+        alert("Employee not found!");
+
         return;
     }
 
-    const name = prompt("Enter Employee Name:", employee.name);
+
+    const name = prompt(
+        "Enter Employee Name:",
+        employee.name
+    );
 
     if (name === null) return;
 
-    const email = prompt("Enter Employee Email:", employee.email);
+
+    const email = prompt(
+        "Enter Employee Email:",
+        employee.email
+    );
 
     if (email === null) return;
 
-    const department = prompt("Enter Department:", employee.department);
+
+    const department = prompt(
+        "Enter Department:",
+        employee.department
+    );
 
     if (department === null) return;
 
-    const salary = prompt("Enter Salary:", employee.salary);
+
+    const salary = prompt(
+        "Enter Salary:",
+        String(employee.salary)
+    );
 
     if (salary === null) return;
 
+
+    // Validation
+    if (name.trim().length < 3) {
+
+        alert("Name must contain at least 3 characters!");
+
+        return;
+    }
+
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+
+        alert("Please enter a valid email!");
+
+        return;
+    }
+
+
+    const numericSalary = Number(salary);
+
+    if (!Number.isFinite(numericSalary) || numericSalary <= 0) {
+
+        alert("Salary must be greater than zero!");
+
+        return;
+    }
+
+
+    // Duplicate Email Check
+    const emailExists = employees.some(
+        emp =>
+            Number(emp.id) !== Number(id) &&
+            emp.email.toLowerCase() === email.trim().toLowerCase()
+    );
+
+    if (emailExists) {
+
+        alert("This email already exists!");
+
+        return;
+    }
+
+
+    // Update Employee
     employee.name = name.trim();
+
     employee.email = email.trim();
+
     employee.department = department.trim();
-    employee.salary = Number(salary);
+
+    employee.salary = numericSalary;
+
+
     saveEmployees();
 
     displayEmployees(employees);
 
-
     alert("Employee Updated Successfully!");
+
 }
+
+
+// =====================================
+// DELETE EMPLOYEE
+// =====================================
 
 function deleteEmployee(id) {
 
@@ -226,41 +357,25 @@ function deleteEmployee(id) {
         "Are you sure you want to delete this employee?"
     );
 
-    if (confirmDelete) {
-
-        employees = employees.filter(
-            employee => employee.id !== id
-        );
-
-        saveEmployees();
+    if (!confirmDelete) return;
 
 
-        displayEmployees(employees);
+    employees = employees.filter(
+        employee => Number(employee.id) !== Number(id)
+    );
 
-        alert("Employee Deleted Successfully!");
-    }
+
+    saveEmployees();
+
+    displayEmployees(employees);
+
+    alert("Employee Deleted Successfully!");
+
 }
 
 
-function updateDashboard() {
+// =====================================
+// INITIALIZE APPLICATION
+// =====================================
 
-    // Total Employees
-    document.getElementById("totalEmployees").innerText =
-        employees.length;
-
-    // Active Employees
-    const activeCount = employees.filter(
-        emp => emp.status === "Active"
-    ).length;
-
-    document.getElementById("activeEmployees").innerText =
-        activeCount;
-
-    // Total Departments
-    const departments = [...new Set(
-        employees.map(emp => emp.department)
-    )];
-
-    document.getElementById("totalDepartments").innerText =
-        departments.length;
-}
+displayEmployees(employees);
