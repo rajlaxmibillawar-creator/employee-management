@@ -693,3 +693,60 @@ function showToast(message) {
         toast.classList.remove("show");
     }, 3000);
 }
+
+function printEmployees() {
+
+    const printContent = document.getElementById("employees").innerHTML;
+
+    const printWindow = window.open("", "", "width=1000,height=700");
+
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>Employee List</title>
+
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 20px;
+                }
+
+                h2 {
+                    margin-bottom: 20px;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                th, td {
+                    border: 1px solid #ccc;
+                    padding: 10px;
+                    text-align: left;
+                }
+
+                th {
+                    background: #eee;
+                }
+
+                button, input, select {
+                    display: none;
+                }
+            </style>
+        </head>
+
+        <body>
+            <h2>Employee Management System</h2>
+            ${printContent}
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+
+    printWindow.onload = function() {
+        printWindow.print();
+        printWindow.close();
+    };
+}
