@@ -374,7 +374,7 @@ employeeForm.addEventListener("submit", function(event) {
 
     hideEmployeeForm();
 
-    alert("Employee Added Successfully!");
+    showToast("Employee Added Successfully!");
 
 });
 
@@ -560,7 +560,7 @@ function deleteEmployee(id) {
 
     searchEmployee();
 
-    alert("Employee Deleted Successfully!");
+    showToast("Employee Deleted Successfully!");
 
 }
 
@@ -678,4 +678,18 @@ function clearFilters() {
     currentPage = 1;
 
     displayEmployees(employees);
+}
+
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
 }
