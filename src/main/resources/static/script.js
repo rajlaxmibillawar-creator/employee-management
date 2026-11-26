@@ -665,3 +665,17 @@ function exportEmployees() {
 
     URL.revokeObjectURL(link.href);
 }
+function clearFilters() {
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("departmentFilter").value = "";
+
+    document.getElementById("statusFilter").value = "";
+
+    document.getElementById("salarySort").value = "";
+
+    currentPage = 1;
+
+    displayEmployees(employees);
+}
