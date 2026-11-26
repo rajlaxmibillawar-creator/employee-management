@@ -91,6 +91,8 @@ function updateDashboard() {
 
     document.getElementById("totalDepartments").textContent =
         departments.size;
+
+
 }
 
 
@@ -106,6 +108,9 @@ function searchEmployee() {
     const department = document.getElementById("departmentFilter")
         .value;
 
+    const salarySort = document.getElementById("salarySort").value;
+
+
     const filtered = employees.filter(employee => {
 
         const matchSearch =
@@ -118,6 +123,13 @@ function searchEmployee() {
 
         return matchSearch && matchDepartment;
     });
+    if (salarySort === "low") {
+        filtered.sort((a, b) => Number(a.salary) - Number(b.salary));
+    }
+
+    if (salarySort === "high") {
+        filtered.sort((a, b) => Number(b.salary) - Number(a.salary));
+    }
 
     displayEmployees(filtered);
 }
@@ -277,6 +289,19 @@ function editEmployee(id) {
 
     if (department === null) return;
 
+    const status = prompt(
+        "Enter Status (Active/Inactive):",
+        employee.status || "Active"
+    );
+
+    if (status === null) return;
+
+    if (!["Active", "Inactive"].includes(status.trim())) {
+        alert("Status must be Active or Inactive!");
+        return;
+    }
+
+
 
     const salary = prompt(
         "Enter Salary:",
@@ -336,6 +361,9 @@ function editEmployee(id) {
     employee.department = department.trim();
 
     employee.salary = numericSalary;
+
+    employee.status = status.trim();
+
 
 
     saveEmployees();

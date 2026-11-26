@@ -219,3 +219,13 @@ th {
     margin-left: 10px;
     cursor: pointer;
 }
+
+#employeeForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
