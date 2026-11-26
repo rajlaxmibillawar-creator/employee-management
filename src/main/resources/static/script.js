@@ -11,7 +11,8 @@ let employees = JSON.parse(localStorage.getItem("employees")) || [];
 let nextId = employees.length > 0
     ? Math.max(...employees.map(emp => Number(emp.id) || 0)) + 1
     : 1;
-
+let currentPage = 1;
+const rowsPerPage = 5;
 
 // =====================================
 // HTML SAFE TEXT
@@ -34,7 +35,7 @@ function escapeHTML(value) {
 // DISPLAY EMPLOYEES
 // =====================================
 
-function displayEmployees(data) {
+/*function displayEmployees(data) {
 
     const table = document.getElementById("employeeTable");
 
@@ -81,7 +82,52 @@ function displayEmployees(data) {
 
     updateDashboard();
 
+}*/
+
+function displayEmployees(data) {
+
+    const table = document.getElementById("employeeTable");
+
+    table.innerHTML = "";
+
+    const totalPages = Math.ceil(data.length / rowsPerPage);
+
+    if (currentPage > totalPages) {
+        currentPage = Math.max(totalPages, 1);
+    }
+
+    const start = (currentPage - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+
+    const paginatedData = data.slice(start, end);
+
+    paginatedData.forEach(employee => {
+
+        const row = `
+            <tr>
+                <td>${employee.id}</td>
+                <td>${employee.name}</td>
+                <td>${employee.email}</td>
+                <td>${employee.department}</td>
+                <td>${employee.status || "Active"}</td>
+                <td>₹${employee.salary}</td>
+
+                <td>
+                    <button onclick="editEmployee(${employee.id})">Edit</button>
+                    <button onclick="deleteEmployee(${employee.id})">Delete</button>
+                </td>
+            </tr>
+        `;
+
+        table.innerHTML += row;
+    });
+
+    document.getElementById("pageInfo").textContent =
+        `Page ${currentPage} of ${Math.max(totalPages, 1)}`;
+
+    updateDashboard();
 }
+
 
 
 // =====================================
@@ -552,3 +598,22 @@ document.getElementById("cancelButton")
 // =====================================
 
 displayEmployees(employees);
+
+
+function nextPage() {
+
+    const totalPages = Math.ceil(employees.length / rowsPerPage);
+
+    if (currentPage < totalPages) {
+        currentPage++;
+        searchEmployee();
+    }
+}
+
+function previousPage() {
+
+    if (currentPage > 1) {
+        currentPage--;
+        searchEmployee();
+    }
+}
