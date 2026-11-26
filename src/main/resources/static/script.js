@@ -20,6 +20,7 @@ function displayEmployees(data) {
                 <td>${employee.email}</td>
                 <td>${employee.department}</td>
                 <td>${employee.status || "Active"}</td>
+
                  <td>₹${employee.salary}</td>
 
                 <td>
@@ -37,8 +38,13 @@ function displayEmployees(data) {
         table.innerHTML += row;
     });
 
-    document.getElementById("totalEmployees").innerText =
-        employees.length;
+    // document.getElementById("totalEmployees").innerText =
+    //     employees.length;
+    const activeCount = employees.filter(
+        employee => employee.status === "Active"
+    ).length;
+
+    document.getElementById("activeEmployees").textContent = activeCount;
 }
 updateDashboard();
 
@@ -140,13 +146,14 @@ employeeForm.addEventListener("submit", function(event) {
         return;
     }
 
-    const employee = {
-        id: nextId++,
-        name: name,
-        email: email,
-        department: department,
-        salary: salary,
-        status: "Active"
+
+        const employee = {
+            id: nextId++,
+            name: name,
+            email: email,
+            department: department,
+            salary: salary,
+            status: document.getElementById("status").value
 
     };
 
