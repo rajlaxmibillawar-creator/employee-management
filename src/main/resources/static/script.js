@@ -374,7 +374,7 @@ employeeForm.addEventListener("submit", function(event) {
 
     hideEmployeeForm();
 
-    alert("Employee Added Successfully!");
+    showToast("Employee Added Successfully!");
 
 });
 
@@ -560,7 +560,7 @@ function deleteEmployee(id) {
 
     searchEmployee();
 
-    alert("Employee Deleted Successfully!");
+    showToast("Employee Deleted Successfully!");
 
 }
 
@@ -678,4 +678,75 @@ function clearFilters() {
     currentPage = 1;
 
     displayEmployees(employees);
+}
+
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+function printEmployees() {
+
+    const printContent = document.getElementById("employees").innerHTML;
+
+    const printWindow = window.open("", "", "width=1000,height=700");
+
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>Employee List</title>
+
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 20px;
+                }
+
+                h2 {
+                    margin-bottom: 20px;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                th, td {
+                    border: 1px solid #ccc;
+                    padding: 10px;
+                    text-align: left;
+                }
+
+                th {
+                    background: #eee;
+                }
+
+                button, input, select {
+                    display: none;
+                }
+            </style>
+        </head>
+
+        <body>
+            <h2>Employee Management System</h2>
+            ${printContent}
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+
+    printWindow.onload = function() {
+        printWindow.print();
+        printWindow.close();
+    };
 }

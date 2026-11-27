@@ -353,3 +353,35 @@ td button:last-child:hover {
     }
 
 }
+
+
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #16a34a;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 4px 12px #00000030;
+    z-index: 1000;
+    font-size: 14px;
+}
+
+.toast.show {
+    display: block;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
