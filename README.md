@@ -2,6 +2,9 @@
 
 REST API and web dashboard built with Java 21, Spring Boot, Spring Security (JWT), Spring Data JPA and PostgreSQL.
 
+**Live demo:** (https://employee-management-scks.onrender.com/login.html)
+(Free hosting: the first load may take about a minute.)
+
 ## Features
 - Add, view, update and delete employees
 - JWT login; employee APIs limited to the HR and MANAGER roles (same access)
