@@ -5,7 +5,21 @@
 
 
 // Backend API URL
-const API_URL = "/api/auth/login";
+const API_URL = "/api/employees";
+
+// Send the JWT with every request; go back to login if it is missing or expired
+async function authFetch(url, options = {}) {
+    const user = JSON.parse(sessionStorage.getItem("loggedInUser") || "null");
+    const response = await fetch(url, {
+        ...options,
+        headers: { ...options.headers, Authorization: `Bearer ${user?.token}` }
+    });
+    if (response.status === 401) {
+        sessionStorage.removeItem("loggedInUser");
+        window.location.href = "/login.html";
+    }
+    return response;
+}
 // Employees data
 let employees = [];
 
@@ -88,7 +102,7 @@ async function loadEmployees() {
 
     try {
 
-        const response = await fetch(API_URL);
+        const response = await authFetch(API_URL);
 
         if (!response.ok) {
             throw new Error("Failed to fetch employees");
@@ -318,7 +332,7 @@ employeeForm.addEventListener("submit", async function(event) {
 
     try {
 
-        const response = await fetch(API_URL, {
+        const response = await authFetch(API_URL, {
 
             method: "POST",
 
@@ -426,7 +440,7 @@ async function editEmployee(id) {
         updatedEmployee.status.toLowerCase() === "active" ? "Active" : "Inactive";
 
     try {
-        const response = await fetch(`${API_URL}/${id}`, {
+        const response = await authFetch(`${API_URL}/${id}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(updatedEmployee)
@@ -455,7 +469,7 @@ async function deleteEmployee(id) {
     if (!confirm("Are you sure you want to delete this employee?")) return;
 
     try {
-        const response = await fetch(`${API_URL}/${id}`, {
+        const response = await authFetch(`${API_URL}/${id}`, {
             method: "DELETE"
         });
 
@@ -579,9 +593,6 @@ async function deleteEmployee(id) {
         document.getElementById("searchInput").value = "";
 
         document.getElementById("departmentFilter").value = "";
-
-        document.getElementById("statusFilter").value = "";
-
         document.getElementById("salarySort").value = "";
 
         currentPage = 1;

@@ -1,5 +1,11 @@
 package com.example.employee_management.config;
 
+import com.example.employee_management.security.JwtAuthFilter;
+import com.example.employee_management.security.JwtService;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import com.example.employee_management.service.AppUserDetailsService;
 
 import org.springframework.context.annotation.Bean;
@@ -43,14 +49,26 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            AuthenticationProvider authenticationProvider) throws Exception {
+            AuthenticationProvider authenticationProvider,
+            JwtService jwtService,
+            AppUserDetailsService userDetailsService) throws Exception {
 
         http
+                // CSRF is off because the token is sent in a header, not a cookie
                 .csrf(csrf -> csrf.disable())
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(e ->
+                        e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authenticationProvider(authenticationProvider)
                 .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll()
-                );
+                        .requestMatchers("/", "/index.html", "/login.html", "/*.css", "/*.js",
+                                "/error", "/api/auth/login").permitAll()
+                        .requestMatchers("/api/employees/**").hasAnyRole("HR", "MANAGER")
+                        .anyRequest().authenticated()
+                )
+                .addFilterBefore(new JwtAuthFilter(jwtService, userDetailsService),
+                        UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

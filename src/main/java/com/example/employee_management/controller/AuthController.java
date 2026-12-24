@@ -1,14 +1,16 @@
 package com.example.employee_management.controller;
-import jakarta.servlet.http.HttpServletRequest;
+
 import com.example.employee_management.dto.LoginRequest;
 import com.example.employee_management.dto.LoginResponse;
 import com.example.employee_management.service.AuthService;
-
-import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
 public class AuthController {
 
     private final AuthService authService;
@@ -17,14 +19,8 @@ public class AuthController {
         this.authService = authService;
     }
 
-//    @PostMapping("/login")
-//    public LoginResponse login(@RequestBody LoginRequest request) {
-//        return authService.login(request);
-//    }
-@PostMapping("/login")
-public LoginResponse login(
-        @RequestBody LoginRequest request,
-        HttpServletRequest httpRequest) {
-    return authService.login(request, httpRequest);
-}
+    @PostMapping("/login")
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
+    }
 }

@@ -1,7 +1,3 @@
-//package service;
-
-//public class EmployeeService {
-//}
 package com.example.employee_management.service;
 
 import com.example.employee_management.entity.Employee;
@@ -27,6 +23,7 @@ public class EmployeeService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already exists");
         }
 
+        employee.setId(null); // a new record must never overwrite an existing one
         return employeeRepository.save(employee);
     }
 
