@@ -1,3 +1,5 @@
+<img width="1366" height="768" alt="Screenshot (41)" src="https://github.com/user-attachments/assets/ed08d387-66c1-4540-a9c1-82e24eac8d72" />
+<img width="1366" height="768" alt="Screenshot (39)" src="https://github.com/user-attachments/assets/599d0313-ed65-4bf4-bfca-f00cc1596bef" />
 # Employee Management System
 
 REST API and web dashboard built with Java 21, Spring Boot, Spring Security (JWT), Spring Data JPA and PostgreSQL.
